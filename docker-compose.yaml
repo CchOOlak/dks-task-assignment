@@ -1,0 +1,11 @@
+services:
+  fastapi_file_service:
+    build: .
+    container_name: fastapi_file_service
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+    environment:
+      - BASE_URL=http://localhost:8000
+      - UPLOAD_DIR=/app/uploads
