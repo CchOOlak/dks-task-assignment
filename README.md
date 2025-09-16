@@ -49,3 +49,31 @@ The app should run inside **Docker** using `docker-compose`.
 ```bash
 git clone <repo-url>
 cd <repo>
+
+
+
+## my readme
+This project is a simple FastAPI service with the following features:
+
+- File Upload: Receives files, stores them, and returns a URL to access the uploaded file.  
+- File Download: Allows downloading the uploaded files via their URL.  
+- Error Handling: Specific errors (404 and 500) are handled globally with JSON responses.  
+- Clean & Modular Structure: Includes services, models, routers, and a global exception handler.  
+- Response Management: Uses Pydantic model for upload responses and FileResponse for file downloads.
+
+App structure
+   app/
+   ├── core/
+   │   ├── config.py
+   │   └── exception_handler.py
+   ├── exceptions.py
+   ├── models/
+   │   └── file_model.py
+   ├── routers/
+   │   ├── upload.py
+   │   └── files.py
+   ├── services/
+   │   └── file_service.py
+   └── main.py
+   
+   core/ → تنظیمات و هندلر سراسری خطا

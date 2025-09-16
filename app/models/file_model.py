@@ -1,6 +1,5 @@
-# app/models/file_model.py
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictStr
 
 class FileResponseModel(BaseModel):
-    filename: str
-    url: str
+    filename: StrictStr
+    url: StrictStr
