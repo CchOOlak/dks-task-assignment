@@ -1,4 +1,5 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
+from app.core.errors.exceptions import NotFoundError, InternalServerError
 from fastapi.responses import FileResponse
 from pathlib import Path
 from app.core import config
@@ -18,12 +19,17 @@ class FilesRouter:
         )
 
     async def get_file(self, filename: str):
-        file_path = self.file_service.upload_dir / filename
+        try:
+            file_path = self.file_service.upload_dir / filename
 
-        if not file_path.exists() or not file_path.is_file():
-            raise HTTPException(status_code=404, detail="File not found")
+            if not file_path.exists() or not file_path.is_file():
+                raise NotFoundError("File not found")
 
-        return FileResponse(path=file_path, filename=filename)
+            return FileResponse(path=file_path, filename=filename)
+        except NotFoundError as e:
+            raise e
+        except Exception as e:
+            raise InternalServerError(str(e))
         
 
 files_router = FilesRouter().router

@@ -1,5 +1,7 @@
-from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi import APIRouter, UploadFile, File
 from fastapi.responses import JSONResponse
+from app.models.file_model import FileResponseModel
+from app.core.errors.exceptions import NotFoundError, InternalServerError
 from app.services.file_service import FileService
 from app.core import config
 
@@ -13,17 +15,22 @@ class UploadRouter:
             "/", 
             self.upload_file, 
             methods=["POST"], 
-            response_class=JSONResponse
+            response_model=FileResponseModel
         )
 
     async def upload_file(self, file: UploadFile = File(...)):
-        if not file:
-            raise HTTPException(status_code=400, detail="No file uploaded")
+        try: 
+            if not file:
+                raise NotFoundError("No file uploaded")
 
-        saved_filename = self.file_service.save_file(file)
-        file_url = f"{config.BASE_URL}/files/{saved_filename}"
+            saved_filename = self.file_service.save_file(file)
+            file_url = f"{config.BASE_URL}/files/{saved_filename}"
 
-        return {"filename": saved_filename, "url": file_url}
+            return {"filename": saved_filename, "url": file_url}
+        except NotFoundError as e:
+            raise e
+        except Exception as e:
+            raise InternalServerError(str(e))
 
 
 upload_router = UploadRouter().router
